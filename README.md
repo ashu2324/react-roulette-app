@@ -1,72 +1,83 @@
-🎯 Ruleta de Equipos (Team Roulette App)
+# 🎯 Ruleta de Equipos (Team Roulette App)
 
 A small React application that simulates a roulette wheel to randomly select sports teams and allows users to organize them into custom groups.
 
 The app ensures fair and interactive team assignment using a spinning roulette wheel.
 
-📸 Preview
+---
+
+## 📸 Preview
+
 Add Teams → Spin Roulette → Assign Team → Organize Groups
-🚀 Features
-🏆 Team Management
 
-Add teams with:
+---
 
-Team name
+## 🚀 Features
 
-Team logo (URL)
+### 🏆 Team Management
 
-Display teams in a responsive list
+   * Add teams with:
 
-Update team name/logo
+      * Team name
 
-Delete teams
+      * Team logo (URL)
 
-Automatic image fallback for invalid URLs
+   * Display teams in a responsive list
 
-🎡 Roulette Wheel
+   * Update team name/logo
 
-Shows all available teams
+   * Delete teams
 
-Smooth spin animation
+   * Automatic image fallback for invalid URLs
 
-Random team selection
+### 🎡 Roulette Wheel
 
-Selected team disappears from the wheel
+   * Shows all available teams
 
-Prevents spinning if:
+   * Smooth spin animation
 
-No teams exist
+   * Random team selection
 
-No groups exist
+   * Selected team disappears from the wheel
 
-👥 Group Management
+   * Prevents spinning if:
 
-Users can:
+   * No teams exist
 
-Create groups
+   * No groups exist
 
-Rename groups
+###  👥 Group Management
 
-Delete groups
+   * Users can:
 
-Assign spun teams to groups
+      * Create groups
 
-Remove teams from groups
+      * Rename groups
 
-Teams removed from groups return to the wheel
+      * Delete groups
 
-🔁 Reset Functionality
+      * Assign spun teams to groups
 
-Restablecer rueda
+      * Remove teams from groups
 
-Returns all teams to the wheel
+      * Teams removed from groups return to the wheel
 
-Clears teams inside groups
+###  🔁 Reset Functionality
 
-Groups remain intact
+   * Restablecer rueda
 
-🧠 Application Logic
+   * Returns all teams to the wheel
+
+   * Clears teams inside groups
+
+   * Groups remain intact
+
+---
+
+## 🧠 Application Logic
+
 Flow of the Application
+
 Add Teams
    ↓
 Create Groups
@@ -76,132 +87,139 @@ Spin Roulette
 Random Team Selected
    ↓
 Assign Team to Group
-Example Scenario
+
+### Example Scenario
+
 Teams:
-t1
-t2
+> t1
+> t2
 
 Groups:
-g1
-g2
+> g1
+> g2
 
-Spin the wheel:
+### Spin the wheel:
 
-Selected Team → t2
+> Selected Team → t2
 
-Assign:
+### Assign:
 
-g1 → t2
+> g1 → t2
 
-Spin again:
+### Spin again:
 
-Selected Team → t1
+> Selected Team → t1
 
-Assign:
+### Assign:
 
-g2 → t1
+> g2 → t1
 
-Result:
+### Result:
 
-g1 → t2
-g2 → t1
-⚠ Edge Case Handling
-Prevent duplicate assignments
+> g1 → t2
+> g2 → t1
 
-A team cannot exist in multiple groups.
+---
 
-Prevent lost teams
+## ⚠ Edge Case Handling
 
-The roulette cannot spin until at least one group exists.
+   * Prevent duplicate assignments
 
-Safe image loading
+   * A team cannot exist in multiple groups.
 
-Broken logos fallback to a placeholder image.
+   * Prevent lost teams
 
-🛠 Tech Stack
-Technology	Usage
-React	UI framework
-Vite	Development environment
-TailwindCSS	Styling
-react-custom-roulette	Wheel animation
-JavaScript	Logic
-📂 Project Structure
+   * The roulette cannot spin until at least one group exists.
+
+   * Safe image loading
+
+   * Broken logos fallback to a placeholder image.
+
+---
+
+## 🛠 Tech Stack
+
+### Technology - Usage
+
+* React - UI framework
+* Vite - Development environment
+* TailwindCSS - Styling
+* react-custom-roulette - Wheel animation
+* JavaScript - Logic
+
+---
+
+## 📂 Project Structure
+
 src
+
 │
+
 ├── components
+
 │   ├── AddTeam.jsx
+
 │   ├── TeamList.jsx
+
 │   ├── WheelSection.jsx
+
 │   └── Groups.jsx
+
 │
+
 ├── App.jsx
+
 ├── main.jsx
+
 └── App.css
-⚙ Installation
-1️⃣ Clone repository
-git clone https://github.com/your-username/react-roulette-app.git
-2️⃣ Install dependencies
-npm install
-3️⃣ Run development server
-npm run dev
 
-Open:
+---
 
-http://localhost:5173
-🧪 Testing Checklist
-Test Case	Expected Result
-Add teams	Appear in wheel
-Spin wheel	Random team selected
-Assign team	Added to selected group
-Remove team	Returns to wheel
-Reset wheel	Groups remain, teams reset
-Rename group	Name updates
-Delete group	Teams return to wheel
-🎨 UI Features
+## ⚙ Installation
 
-Fully responsive layout
+### 1️⃣ Clone repository
 
-Clean card-based interface
+> git clone https://github.com/your-username/react-roulette-app.git
 
-Tailwind styling
+### 2️⃣ Install dependencies
 
-Clear Spanish labels
+> npm install
 
-Examples:
+### 3️⃣ Run development server
 
-Agregar equipo
-Girar
-Restablecer rueda
-Crear grupo
-Renombrar
-Eliminar grupo
-Quitar del grupo
-🔒 Data Persistence (Optional)
+> npm run dev
 
-LocalStorage support can be added to persist:
+---
 
-teams
-groups
-wheel state
-📈 Possible Improvements
+### Open: http://localhost:5173
 
-Future enhancements:
+---
 
-Drag & drop team assignment
+## 🎨 UI Features
 
-Group capacity limits
+   * Fully responsive layout
 
-Team statistics
+   * Clean card-based interface
 
-Tournament bracket generator
+   * Tailwind styling
 
-Logo upload instead of URL
+   * Clear Spanish labels
 
-Persistent storage
+---
 
-👨‍💻 Author
+## 🔒 Data Persistence (Optional)
 
-Ayushi Parmar
+### LocalStorage support can be added to persist:
+
+> teams
+> groups
+> wheel state
+
+--- 
+
+## 👨‍💻 Author
+
+### Ayushi Parmar
 
 Frontend Developer
 React • JavaScript • UI Engineering
