@@ -63,14 +63,14 @@ function WheelSection({ teams, groups, onSelect, resetWheel }) {
         <button
           onClick={startSpin}
           disabled={!teams.length || !groups.length}
-          className="bg-green-600 hover:bg-green-700 text-white font-medium px-6 py-2 rounded-lg transition disabled:bg-gray-400"
+          className="bg-green-600 hover:bg-green-700 text-white text-[14px] px-6 py-2 rounded-lg transition disabled:bg-gray-400"
         >
           Girar
         </button>
 
         <button
           onClick={resetWheel}
-          className="bg-red-500 hover:bg-red-600 text-white font-medium px-6 py-2 rounded-lg transition"
+          className="bg-red-500 hover:bg-red-600 text-white font-medium px-6 py-2 rounded-lg transition text-[14px]"
         >
           Restablecer rueda
         </button>

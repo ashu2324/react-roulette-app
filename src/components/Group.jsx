@@ -1,11 +1,18 @@
 import { useState } from "react";
 
-function Groups({ groups, setGroups, selectedTeam, returnToWheel }) {
+function Groups({
+  groups,
+  setGroups,
+  selectedTeam,
+  setSelectedTeam,
+  returnToWheel,
+}) {
   const [name, setName] = useState("");
   const [errors, setErrors] = useState("");
 
   const [editingGroup, setEditingGroup] = useState(null);
   const [editName, setEditName] = useState("");
+  const [deleteGroupId, setDeleteGroupId] = useState(null);
 
   const validate = () => {
     let valid = true;
@@ -40,7 +47,7 @@ function Groups({ groups, setGroups, selectedTeam, returnToWheel }) {
     if (!editName.trim()) return;
 
     setGroups(
-      groups.map((g) => (g.id === editingGroup ? { ...g, name: editName } : g)),
+      groups.map((g) => (g.id === editingGroup ? { ...g, name: editName } : g))
     );
 
     setEditingGroup(null);
@@ -60,22 +67,19 @@ function Groups({ groups, setGroups, selectedTeam, returnToWheel }) {
   const addTeamToGroup = (id) => {
     if (!selectedTeam) return;
 
-    setGroups(
-      groups.map((g) => {
-        if (g.id === id) {
-          const exists = g.teams.some((t) => t.id === selectedTeam.id);
-
-          if (exists) return g;
-
-          return {
-            ...g,
-            teams: [...g.teams, selectedTeam],
-          };
-        }
-
-        return g;
-      }),
+    const alreadyAssigned = groups.some((g) =>
+      g.teams.some((t) => t.id === selectedTeam.id)
     );
+
+    if (alreadyAssigned) return;
+
+    setGroups(
+      groups.map((g) =>
+        g.id === id ? { ...g, teams: [...g.teams, selectedTeam] } : g
+      )
+    );
+
+    setSelectedTeam(null);
   };
 
   const removeTeam = (groupId, team) => {
@@ -86,8 +90,8 @@ function Groups({ groups, setGroups, selectedTeam, returnToWheel }) {
               ...g,
               teams: g.teams.filter((t) => t.id !== team.id),
             }
-          : g,
-      ),
+          : g
+      )
     );
 
     returnToWheel(team);
@@ -113,7 +117,7 @@ function Groups({ groups, setGroups, selectedTeam, returnToWheel }) {
 
         <button
           onClick={createGroup}
-          className="bg-purple-600 text-white px-3 rounded"
+          className="bg-purple-600 text-white px-0 md:px-3 rounded py-2"
         >
           Crear grupo
         </button>
@@ -133,7 +137,7 @@ function Groups({ groups, setGroups, selectedTeam, returnToWheel }) {
               </button>
 
               <button
-                onClick={() => deleteGroup(group.id)}
+                onClick={() => setDeleteGroupId(group.id)}
                 className="text-red-600 text-sm"
               >
                 Eliminar
@@ -145,7 +149,7 @@ function Groups({ groups, setGroups, selectedTeam, returnToWheel }) {
             <button
               className="bg-green-500 text-white text-sm px-2 py-1 rounded mb-2 disabled:bg-gray-400 disabled:cursor-not-allowed"
               disabled={groups.some((g) =>
-                g.teams.some((t) => t.id === selectedTeam?.id),
+                g.teams.some((t) => t.id === selectedTeam?.id)
               )}
               onClick={() => addTeamToGroup(group.id)}
             >
@@ -195,6 +199,38 @@ function Groups({ groups, setGroups, selectedTeam, returnToWheel }) {
                 className="px-3 py-1 bg-blue-600 text-white rounded"
               >
                 Actualizar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Delete Group Confirmation */}
+      {deleteGroupId && (
+        <div className="fixed inset-0 bg-black bg-opacity-30 flex items-center justify-center z-10">
+          <div className="bg-white p-6 rounded-lg shadow w-80">
+            <h3 className="font-semibold mb-3">Eliminar grupo</h3>
+
+            <p className="text-sm text-gray-600 mb-4">
+              ¿Seguro que quieres eliminar este grupo?
+            </p>
+
+            <div className="flex justify-end gap-2">
+              <button
+                onClick={() => setDeleteGroupId(null)}
+                className="px-3 py-1 border rounded"
+              >
+                Cancelar
+              </button>
+
+              <button
+                onClick={() => {
+                  deleteGroup(deleteGroupId);
+                  setDeleteGroupId(null);
+                }}
+                className="px-3 py-1 bg-red-600 text-white rounded"
+              >
+                Eliminar
               </button>
             </div>
           </div>

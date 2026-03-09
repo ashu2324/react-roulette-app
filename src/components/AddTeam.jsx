@@ -35,27 +35,27 @@ function AddTeam({ addTeam }) {
   };
 
   const submit = (e) => {
-  e.preventDefault();
+    e.preventDefault();
 
-  if (!validate()) return;
+    if (!validate()) return;
 
-  const img = new Image();
-  img.src = logo;
+    const img = new Image();
+    img.src = logo;
 
-  img.onload = () => {
-    addTeam({
-      id: Date.now(),
-      name,
-      logo
-    });
-    setName("");
-    setLogo("");
+    img.onload = () => {
+      addTeam({
+        id: Date.now(),
+        name,
+        logo,
+      });
+      setName("");
+      setLogo("");
+    };
+
+    img.onerror = () => {
+      alert("URL de imagen no válida");
+    };
   };
-
-  img.onerror = () => {
-    alert("URL de imagen no válida");
-  };
-};
 
   return (
     <div className="bg-white p-5 rounded-xl shadow">

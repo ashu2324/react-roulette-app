@@ -15,6 +15,7 @@ function App() {
   const [wheelTeams, setWheelTeams] = useState(stored?.wheelTeams || []);
   const [groups, setGroups] = useState(stored?.groups || []);
   const [selectedTeam, setSelectedTeam] = useState(null);
+  const [deleteTeamId, setDeleteTeamId] = useState(null);
 
   useEffect(() => {
     saveToStorage("roulette-data", { teams, wheelTeams, groups });
@@ -28,6 +29,13 @@ function App() {
   const deleteTeam = (id) => {
     setTeams(teams.filter((t) => t.id !== id));
     setWheelTeams(wheelTeams.filter((t) => t.id !== id));
+
+    setGroups(
+      groups.map((g) => ({
+        ...g,
+        teams: g.teams.filter((t) => t.id !== id),
+      })),
+    );
   };
 
   const updateTeam = (updated) => {
@@ -72,7 +80,7 @@ function App() {
 
           <TeamList
             teams={wheelTeams}
-            onDelete={deleteTeam}
+            onDelete={(id) => setDeleteTeamId(id)}
             onUpdate={updateTeam}
           />
         </div>
@@ -91,10 +99,42 @@ function App() {
             groups={groups}
             setGroups={setGroups}
             selectedTeam={selectedTeam}
+            setSelectedTeam={setSelectedTeam}
             returnToWheel={returnToWheel}
           />
         </div>
       </div>
+
+      {deleteTeamId && (
+        <div className="fixed inset-0 bg-black bg-opacity-30 flex items-center justify-center z-10">
+          <div className="bg-white p-6 rounded-lg shadow w-80">
+            <h3 className="font-semibold mb-3">Eliminar equipo</h3>
+
+            <p className="text-sm text-gray-600 mb-4">
+              ¿Seguro que quieres eliminar este equipo?
+            </p>
+
+            <div className="flex justify-end gap-2">
+              <button
+                onClick={() => setDeleteTeamId(null)}
+                className="px-3 py-1 border rounded"
+              >
+                Cancelar
+              </button>
+
+              <button
+                onClick={() => {
+                  deleteTeam(deleteTeamId);
+                  setDeleteTeamId(null);
+                }}
+                className="px-3 py-1 bg-red-600 text-white rounded"
+              >
+                Eliminar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
